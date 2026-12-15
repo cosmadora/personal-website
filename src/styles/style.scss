@@ -8,8 +8,8 @@ $min-device-width: 940px;
 	--accent-font-color: #FF85B8;
 	--code-font-color: #a4c0f4;
 	--special-font-color: #c2f486;
-	--main-font-family: 'Open Sans', sans-serif;
-	--heading-font-family: 'Kreon', serif;
+	--main-font-family: 'Atkinson Hyperlegible Next', sans-serif;
+	--heading-font-family: 'Atkinson Hyperlegible Next', serif;
 }
 
 @font-face {
@@ -36,6 +36,14 @@ $min-device-width: 940px;
 	src: url('/fonts/ibm-plex-sans-v23-latin-regular.woff2') format('woff2');
 }
 
+@font-face {
+	font-display: swap;
+	font-family: 'Atkinson Hyperlegible Next';
+	font-style: normal;
+	font-weight: 400;
+	src: url('/fonts/atkinson-hyperlegible-next-regular.woff2') format('woff2');
+}
+
 
 .float-left {
 	float: left;
@@ -59,7 +67,7 @@ body {
 	border: 0;
 	vertical-align: baseline;
 	font-family: var(--main-font-family);
-	font-size: 1.2rem;
+	font-size: 1.35rem;
 	line-height: 1.55;
 	margin: 1em auto;
 	max-width: 52em;
