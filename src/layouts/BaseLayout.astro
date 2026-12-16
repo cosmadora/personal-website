@@ -2,7 +2,6 @@
 import '../styles/style.scss';
 import Nav from '../components/layout/Nav.astro';
 import BaseHead from '../components/layout/BaseHead.astro';
-import Analytics from '../components/Analytics.astro';
 
 interface Props {
   title?: string;
@@ -36,6 +35,5 @@ const {
 
     <slot />
 
-    <Analytics />
   </body>
 </html>
