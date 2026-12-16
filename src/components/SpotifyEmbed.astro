@@ -1,0 +1,83 @@
+---
+interface Props {
+  playlistId: string;
+}
+
+const { playlistId } = Astro.props;
+const src = `https://open.spotify.com/embed/playlist/${playlistId}`;
+const playlistUri = `https://open.spotify.com/playlist/${playlistId}`;
+---
+
+<div class="spotify-embed">
+  <div class="placeholder">
+    <p>
+      This playlist is embedded from Spotify. 
+      Loading the embed will establish a connection to Spotify, 
+      which may collect personal data and use cookies. 
+      Alternatively, you can open the playlist <a href={playlistUri} target="_blank">directly on Spotify</a> (opens in a new tab).
+    </p>
+
+    <button type="button">Load Spotify playlist</button>
+  </div>
+
+  <template>
+    <iframe
+      data-src={src}
+      title="Spotify playlist"
+      width="100%"
+      height="352"
+      referrerpolicy="no-referrer"
+      allow="autoplay; clipboard-write; encrypted-media;
+             fullscreen; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  </template>
+</div>
+
+<script>
+  document.querySelectorAll('.spotify-embed').forEach((embed) => {
+    const button = embed.querySelector('button');
+    const template = embed.querySelector('template');
+    const placeholder = embed.querySelector('.placeholder');
+
+    button?.addEventListener('click', () => {
+      const iframe = template?.content
+        .querySelector('iframe')
+        ?.cloneNode(true) as HTMLIFrameElement | undefined;
+
+      if (!iframe || !iframe.dataset.src) return;
+
+      iframe.src = iframe.dataset.src;
+      placeholder?.replaceWith(iframe);
+    }, { once: true });
+  });
+</script>
+
+<style>
+  .placeholder {
+    border: 1px solid var(--body-font-color);
+    border-radius: 12px;
+    padding: 1rem;
+  }
+
+  button {
+    background: transparent;
+    border: 1px solid var(--accent-font-color);
+    border-radius: 6px;
+    color: var(--accent-font-color);
+    cursor: pointer;
+    font: inherit;
+    padding: 0.4em 0.8em;
+  }
+
+  button:hover {
+    background: var(--accent-font-color);
+    color: var(--background-color);
+  }
+
+  iframe {
+    border: 0;
+    border-radius: 12px;
+    display: block;
+  }
+</style>
